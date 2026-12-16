@@ -255,6 +255,53 @@ button:active{transform:translateY(1px)}
  #help{bottom:8px;max-width:92vw;white-space:normal}
 }
 
+
+/* ===== CANON WARS v3.2 — MAPS POLIES & ANIMATIONS ===== */
+#mapselect{
+  background:
+    radial-gradient(ellipse at 18% 18%,#263d5a55,transparent 36%),
+    radial-gradient(ellipse at 82% 78%,#42305b44,transparent 38%),
+    linear-gradient(135deg,#050b16f5,#0b1728f2 55%,#050914f7);
+}
+#mapselect:before{animation:planetDrift 12s ease-in-out infinite alternate;filter:saturate(1.12)}
+#mapselect:after{animation:lightSweep 9s ease-in-out infinite alternate}
+#mapselect h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:.09em;text-shadow:0 3px 22px #000,0 0 30px #79c9ff33}
+#mapsWrap{perspective:1000px}
+.mapCard{
+  background:radial-gradient(ellipse at 78% 12%,color-mix(in srgb,var(--map-glow,#64cfff) 42%,transparent),transparent 42%),linear-gradient(145deg,color-mix(in srgb,var(--map-a,#19334b) 82%,#fff 5%),var(--map-b,#081321) 78%);
+  border:1px solid color-mix(in srgb,var(--map-glow,#9bc2dc) 68%,#fff 12%);
+  border-radius:14px;clip-path:none;box-shadow:0 12px 30px #0008,inset 0 1px #ffffff18;
+  animation:mapCardEnter .55s both;transform-origin:center bottom;
+}
+.mapCard:nth-child(2){animation-delay:.04s}.mapCard:nth-child(3){animation-delay:.08s}
+.mapCard:nth-child(4){animation-delay:.12s}.mapCard:nth-child(5){animation-delay:.16s}
+.mapCard:nth-child(6){animation-delay:.20s}.mapCard:nth-child(7){animation-delay:.24s}
+.mapCard:nth-child(8){animation-delay:.28s}.mapCard:nth-child(n+9){animation-delay:.32s}
+.mapCard:after{
+  inset:0;opacity:.75;
+  background:radial-gradient(circle at 75% 22%,color-mix(in srgb,var(--map-glow,#8bcfff) 62%,transparent),transparent 30%),linear-gradient(145deg,var(--map-a,#29455b),var(--map-b,#091323) 76%);
+  transition:filter .25s,transform .6s;
+}
+.mapCard:before{z-index:0;background:linear-gradient(180deg,transparent 8%,#02071222 42%,#020712e8 100%)}
+.mapCard:hover{transform:translateY(-7px) scale(1.025);border-color:#f5d69c;box-shadow:0 20px 42px #000b,0 0 24px color-mix(in srgb,var(--map-glow,#69bff0) 35%,transparent)}
+.mapCard:hover:after{filter:brightness(1.22);transform:scale(1.06)}
+.mapCard .memoji{top:15px;right:18px;font-size:48px;animation:mapIconFloat 3.2s ease-in-out infinite;filter:drop-shadow(0 7px 12px #000b)}
+.mapCard h2{position:relative;z-index:1;font-family:Georgia,"Times New Roman",serif;font-size:clamp(17px,2vw,22px);letter-spacing:.035em}
+.mapCard .mdiff,.mapCard .mreq,.mapCard>div:not(.memoji){position:relative;z-index:1}
+.mapCard button{position:relative;z-index:1;border-radius:9px;background:linear-gradient(135deg,#fff0c8,#d9b477 55%,#9fc8df);color:#142235;box-shadow:0 5px 16px #0006}
+.mapCard.locked{filter:saturate(.55);opacity:.62}
+.mapCard.locked .memoji{animation:none}
+#help{font-family:Inter,ui-sans-serif,system-ui,Arial,sans-serif}
+#levelupBanner{animation:bannerGlow 1.8s ease-in-out infinite alternate}
+#saveToast{box-shadow:0 0 18px #3df2c022}
+@keyframes planetDrift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-18px,13px,0) scale(1.035)}}
+@keyframes lightSweep{from{opacity:.45;transform:translateX(-2%) rotate(-18deg)}to{opacity:1;transform:translateX(3%) rotate(-18deg)}}
+@keyframes mapCardEnter{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes mapIconFloat{0%,100%{translate:0 0;rotate:-3deg}50%{translate:0 -6px;rotate:3deg}}
+@keyframes bannerGlow{from{filter:drop-shadow(0 0 8px #e3a65c66)}to{filter:drop-shadow(0 0 22px #e3a65cbb)}}
+@media(max-width:700px){.mapCard{min-height:174px}.mapCard .memoji{font-size:38px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -399,7 +446,7 @@ button:active{transform:translateY(1px)}
    <li>Un boss apparaît tous les 8 niveaux. À 66% et 33% de vie, il <b>change de phase</b> : anneau de balles, invocation de minions et accélération !</li>
   </ul>
   <h2>🔑 Code secret</h2>
-  <ul><li>Indice : commence par « toxic ».</li></ul>
+  <ul><li>Code secret : toxicpraxx#29.</li></ul>
   <h2>🌳 Améliorations</h2>
   <ul id="guideTree"></ul>
  </div>
@@ -452,12 +499,12 @@ button:active{transform:translateY(1px)}
 "use strict";
 
 /* ===== VERSION ===== */
-const GAME_VERSION="v3.1";
+const GAME_VERSION="v3.2";
 
 /* ===== OUTILS ===== */
 function strHash(s){let h=5381;for(let i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))>>>0;}return h>>>0;}
 /* Code secret : comparaison par hash (non lisible dans la console) */
-const SECRET_HASH=strHash(atob("dG94aWNwcmF4eA=="));
+const SECRET_HASH=strHash(atob("dG94aWNwcmF4eCMyOQ=="));
 function checkSecret(v){
  const t=v.trim().toLowerCase();
  return strHash(t)===SECRET_HASH;
@@ -1029,7 +1076,7 @@ function checkCode(){
   msg.style.color="#3df2c0";
   sfx("secret");saveGame();updateHUD();
  }else{
-  msg.textContent="❌ Code invalide... réessaie (indice : un nom en « toxic »)";
+  msg.textContent="❌ Code invalide... réessaie (vérifie les lettres et le #29)";
   msg.style.color="#ff8888";sfx("hurt");
  }
 }
@@ -1229,7 +1276,7 @@ function renderMapSelect(){
   const locked=i>unlockedMaps;
   const req=locked?`<div class="mreq">🔒 Atteins le niveau ${m.unlock} (actuel : ${bestLevel})</div>`
    :`<div class="mdiff">⚔️ Difficulté ×${m.diff} — Vitesse ×${m.speedMult}</div><div style="font-size:13px;color:#c8d6ea">${m.desc}</div>`;
-  return `<div class="mapCard${locked?" locked":""}" ${locked?"":`data-map="${i}"`}>
+  return `<div class="mapCard${locked?" locked":""}" style="--map-a:${m.bg1};--map-b:${m.bg2};--map-glow:${m.grid}" ${locked?"":`data-map="${i}"`}>
    <div class="memoji">${m.icon}</div><h2>${m.name}</h2>${req}
    ${locked?"":`<div style="margin-top:8px"><button style="width:100%">JOUER</button></div>`}</div>`;
  }).join("");
